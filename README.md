@@ -21,7 +21,6 @@ An Android application designed to make everyday student tasks easier.
 - Grades
 - Planner
 - Assignments
-- PDF Support
 - Dark Mode
 
 ### ✨ Aether
