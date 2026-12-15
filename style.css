@@ -426,5 +426,12 @@ body::after {
 #view-home > .section:not(.dark) .eyebrow {
   color: #536be5 !important;
 }
+/* DIAGNOSTIC FIX — force home content to remain visible */
+#view-home .reveal {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+}
  
        
