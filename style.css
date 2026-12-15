@@ -394,5 +394,17 @@ body::after {
 body::after {
   animation: none !important;
  }
+/* Fix headings in the light sections */
+#view-home > .section:not(.dark) .split h2 {
+  color: #111a32 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-text-fill-color: #111a32;
+}
+
+/* Keep the small section labels visible */
+#view-home > .section:not(.dark) .eyebrow {
+  color: #536be5;
+}
  
        
