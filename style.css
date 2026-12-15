@@ -406,5 +406,25 @@ body::after {
 #view-home > .section:not(.dark) .eyebrow {
   color: #536be5;
 }
+/* Restore readable light sections on the home page */
+#view-home > .section:not(.dark) {
+  background: #f5f7fc !important;
+  color: #10172b !important;
+}
+
+#view-home > .section:not(.dark) h2 {
+  color: #10172b !important;
+  -webkit-text-fill-color: #10172b !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+#view-home > .section:not(.dark) .copy {
+  color: #68738b !important;
+}
+
+#view-home > .section:not(.dark) .eyebrow {
+  color: #536be5 !important;
+}
  
        
