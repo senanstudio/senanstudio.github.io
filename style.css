@@ -168,3 +168,184 @@ body:not(.js) .reveal{opacity:1;transform:none}
 .btn:focus-visible,.project-button:focus-visible,.contact-action:focus-visible,.menu:focus-visible,.backtop:focus-visible{outline:3px solid #91a5ff;outline-offset:4px}
 @media(max-width:760px){.navlinks{z-index:125}.menu{z-index:130}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none;background-position:50% 50%}}
+
+/* SA STUDIOS 2.0 — immersive motion */
+:root {
+  --motion-ease: cubic-bezier(.2,.75,.25,1);
+}
+
+body {
+  background-color: #070c1b;
+}
+
+body::before {
+  inset: -18%;
+  z-index: 0;
+  opacity: .95;
+  filter: blur(34px);
+  background-image:
+    radial-gradient(ellipse at 18% 24%, rgba(79,111,255,.23), transparent 35%),
+    radial-gradient(ellipse at 78% 32%, rgba(145,91,255,.19), transparent 34%),
+    radial-gradient(ellipse at 54% 82%, rgba(63,205,255,.13), transparent 38%);
+  background-size: 150% 150%;
+  animation: saAtmosphere 22s var(--motion-ease) infinite alternate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image:
+    linear-gradient(rgba(150,170,255,.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150,170,255,.13) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+  animation: saGridDrift 42s linear infinite;
+}
+
+@keyframes saAtmosphere {
+  0% { background-position: 0% 15%; transform: translate3d(-1.5%,-1%,0) scale(1); }
+  50% { background-position: 70% 55%; transform: translate3d(1.5%,1%,0) scale(1.06); }
+  100% { background-position: 100% 90%; transform: translate3d(-.5%,2%,0) scale(1.025); }
+}
+
+@keyframes saGridDrift {
+  to { background-position: 58px 58px; }
+}
+
+.hero:before,
+.pagehero:before,
+.aetherhero:before {
+  opacity: .9;
+  inset: -65%;
+  animation: saHeroOrbit 48s linear infinite;
+}
+
+@keyframes saHeroOrbit {
+  to { transform: rotate(360deg); }
+}
+
+.hero:after {
+  width: clamp(270px,38vw,490px);
+  height: clamp(270px,38vw,490px);
+  border-color: rgba(164,184,255,.28);
+  box-shadow:
+    0 0 90px rgba(93,125,255,.17),
+    inset 0 0 100px rgba(93,125,255,.1),
+    0 0 0 42px rgba(139,160,255,.035),
+    0 0 0 84px rgba(139,160,255,.025);
+  animation: saOrbFloat 11s ease-in-out infinite;
+}
+
+.rings {
+  animation: saRingFloat 10s ease-in-out infinite,
+             saRingTurn 36s linear infinite;
+}
+
+@keyframes saOrbFloat {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(-12px,-22px,0) scale(1.035); }
+}
+
+@keyframes saRingFloat {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -16px; }
+}
+
+@keyframes saRingTurn {
+  to { rotate: 360deg; }
+}
+
+.view.active {
+  animation: saPageEnter .72s var(--motion-ease) both;
+}
+
+@keyframes saPageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0,18px,0);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0,0,0);
+    filter: blur(0);
+  }
+}
+
+.reveal {
+  transform: translate3d(0,34px,0);
+  filter: blur(5px);
+  transition:
+    opacity .85s var(--motion-ease),
+    transform .85s var(--motion-ease),
+    filter .85s var(--motion-ease);
+}
+
+.reveal.show {
+  transform: translate3d(0,0,0);
+  filter: blur(0);
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.card:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 15% 0%,
+    rgba(112,139,255,.14),
+    transparent 58%
+  );
+  transition: opacity .35s ease;
+}
+
+.card:hover:before { opacity: 1; }
+.card:hover { transform: translateY(-8px); }
+
+@media (max-width:760px) {
+  body::after {
+    background-size: 42px 42px;
+    opacity: .09;
+  }
+
+  .hero:after { opacity: .75; }
+
+  .reveal {
+    transform: translate3d(0,22px,0);
+    filter: blur(3px);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  body::before,
+  body::after,
+  .hero:before,
+  .pagehero:before,
+  .aetherhero:before,
+  .hero:after,
+  .rings {
+    animation: none !important;
+  }
+
+  .view.active { animation: none; }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+                            }
+       
