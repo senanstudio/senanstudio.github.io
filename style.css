@@ -432,5 +432,12 @@ body::after {
   visibility: visible !important;
   transform: none !important;
   filter: none !important;
+/* Fix the two dark CTA headings */
+#view-home .cta h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
 }
        
