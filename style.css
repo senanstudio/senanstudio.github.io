@@ -433,23 +433,4 @@ body::after {
   transform: none !important;
   filter: none !important;
 }
- /* Restore readable text on dark sections */
-.dark h1,
-.dark h2,
-.dark h3,
-.dark .sectionhead h2,
-.pagehero h1,
-.aetherhero h1 {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  filter: none !important;
-}
-
-.dark .eyebrow,
-.pagehero .eyebrow,
-.aetherhero .eyebrow {
-  color: #aebcff !important;
-}
        
